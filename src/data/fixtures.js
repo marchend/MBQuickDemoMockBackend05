@@ -3,15 +3,22 @@
  *
  * Route-handler stories (login, home, etc.) MUST import and read from this
  * module rather than hard-coding any of these values. A test
- * (tests/fixtures.test.js) enforces that the literal customer id "cust-1002"
- * does not appear anywhere outside this module and the tests directory.
+ * (tests/fixtures.test.js) walks every `.js` file in the repository and
+ * enforces that the literal customer id "cust-1002" does not appear outside
+ * this module and the tests directory — new route files are covered
+ * automatically, with no list to remember to extend.
+ *
+ * Field names here are the wire names: fixtures are serialised verbatim into
+ * API payloads, so route handlers never rename a field by hand. The customer's
+ * identifier is therefore `customerId` (as spelled in the API spec), not `id`.
  */
 
 'use strict';
 
-// The one demo customer.
+// The one demo customer. `customerId` is the wire name from the API spec; the
+// accounts below reference it under the same key.
 const customer = {
-  id: 'cust-1002',
+  customerId: 'cust-1002',
   username: 'bankuser.one@acmebank.com',
   password: 'Password123',
   firstName: 'Bankuser',

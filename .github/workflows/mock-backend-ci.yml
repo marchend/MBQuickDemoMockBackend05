@@ -1,0 +1,53 @@
+name: Mock Backend — build & test
+
+# Repo-specific gate for MBQDM05 §8 gate 1: a fresh clone installs from the
+# committed lockfile and its tests pass.
+#
+# This is deliberately BLOCKING, unlike the generic ci.yml in this repo, which
+# documents itself as "non-blocking and never a required check" and only
+# triggers on develop. A red run here means `npm ci && npm test` does not pass
+# on a clean checkout.
+#
+# NOTE: GitHub cannot mark a check required from a workflow file — a repo admin
+# must add "test (20.x)" to the branch-protection required checks for develop
+# for this gate to actually block a merge. See README.md ("Continuous
+# integration").
+
+on:
+  pull_request:
+  push:
+    branches: ['develop']
+  workflow_dispatch:
+
+concurrency:
+  group: mock-backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      matrix:
+        # Matches the "node": ">=20" engines constraint in package.json.
+        node-version: ['20.x']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies from the lockfile
+        run: npm ci
+
+      - name: Run the test suite
+        run: npm test

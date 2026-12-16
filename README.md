@@ -39,3 +39,20 @@ npm test
 
 This runs the Jest/supertest test suite, which drives the Express app
 in-process (no server needs to be running first).
+
+## Continuous integration
+
+`.github/workflows/mock-backend-ci.yml` is this repository's own CI gate: on
+every pull request (and on pushes to `develop`) it runs `npm ci && npm test` on
+Node 20, matching the `engines` constraint in `package.json`. It fails the run
+when the suite fails, which is what makes "a fresh clone installs and its tests
+pass" an enforced gate rather than an aspiration.
+
+One step cannot be done from a workflow file: a repository admin must add the
+`test (20.x)` check to the branch-protection rules for `develop` so a red run
+blocks the merge. Until that is done the check reports its result but does not
+gate anything.
+
+The other workflow in this repo, `.github/workflows/ci.yml`, is a generic
+stack-detecting runner that also executes `npm test`, but it documents itself
+as non-blocking and never required — treat it as informational only.
