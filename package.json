@@ -1,0 +1,22 @@
+{
+  "name": "mb-quick-demo-mock-backend",
+  "version": "1.0.0",
+  "description": "Mock Backend service for the AcmeBank iOS demo app — fixture-backed Express HTTP API.",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "jest"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.4"
+  }
+}
